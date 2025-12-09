@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Agregar Operación{% endblock %}
+{% block content %}
+<h2>Agregar Operación</h2>
+<form method="post">
+  <label>Tipo:</label><input name="tipo"><br>
+  <label>Producto:</label><input name="producto"><br>
+  <label>Cantidad:</label><input type="number" name="cantidad" min="0" value="0"><br>
+  <label>Usuario:</label><input name="usuario"><br>
+  <label>Descripción:</label><input name="descripcion"><br>
+  <button type="submit">Agregar</button>
+</form>
+{% endblock %}

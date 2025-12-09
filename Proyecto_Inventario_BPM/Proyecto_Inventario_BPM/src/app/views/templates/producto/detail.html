@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Detalle: {{ producto.nombre }}</h2>
+<p>ID: {{ producto.id }}</p>
+<p>Stock: {{ producto.cantidad }}</p>
+<p>Precio: {{ producto.precio }}</p>
+{% endblock %}
+
+{% if session.get('user_id') %}
+<form method="post" action="{{ url_for('inventory.agregar') }}">
+  <input type="hidden" name="producto_id" value="{{ producto.id or producto.ID }}">
+  <label>Cantidad: <input name="cantidad" type="number" value="1" min="1"></label>
+  <button type="submit">Agregar al inventario</button>
+</form>
+{% endif %}

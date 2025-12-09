@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Agregar al inventario</h2>
+<p>Espacio disponible: {{ espacio }}</p>
+<form method="post">
+  <label>Producto:
+    <select name="producto_id">
+      {% for p in productos %}
+        <option value="{{ p.id or p.ID }}">{{ p.nombre }} (Stock global: {{ p.cantidad }})</option>
+      {% endfor %}
+    </select>
+  </label><br>
+  <label>Cantidad: <input type="number" name="cantidad" min="1" value="1"></label><br>
+  <button type="submit">Agregar</button>
+</form>
+{% endblock %}

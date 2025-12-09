@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Gestionar Stock{% endblock %}
+{% block content %}
+<h2>Gestionar stock - {{ producto.nombre }}</h2>
+<form method="post">
+  <label>Acción:</label>
+  <select name="accion">
+    <option value="add">Agregar</option>
+    <option value="remove">Retirar</option>
+  </select><br>
+  <label>Unidades:</label>
+  <input type="number" name="unidades" min="0" value="0"><br>
+  <button type="submit">Ejecutar</button>
+</form>
+{% endblock %}

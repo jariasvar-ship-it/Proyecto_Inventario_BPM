@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Ajustar Stock{% endblock %}
+{% block content %}
+<h2>Ajustar Stock</h2>
+<form method="post">
+  <label>Nombre producto:</label><input name="nombre"><br>
+  <label>Cantidad (positivo aumenta, negativo reduce):</label><input type="number" name="cantidad" value="0"><br>
+  <button type="submit">Ajustar</button>
+</form>
+{% endblock %}

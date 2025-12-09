@@ -1,0 +1,11 @@
+[
+    {
+        "id": "5a5de972-8622-4209-b918-694cba806cdb",
+        "nombre": "Prueba",
+        "cantidad": 8,
+        "precio": 2500.0,
+        "tipo": "fisico",
+        "owner": "clienteA",
+        "punto": 5
+    }
+]

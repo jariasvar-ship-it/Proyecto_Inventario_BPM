@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Productos en Inventario{% endblock %}
+{% block content %}
+<h2>Productos gestionados</h2>
+<ul>
+{% for p in productos %}
+  <li>{{ p.nombre }} - Cant: {{ p.cantidad }}</li>
+{% else %}
+  <li>No hay productos</li>
+{% endfor %}
+</ul>
+{% endblock %}

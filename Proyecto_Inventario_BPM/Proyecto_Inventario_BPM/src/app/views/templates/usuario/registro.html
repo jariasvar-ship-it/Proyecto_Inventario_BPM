@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Registro</h2>
+<form method="post">
+  <label>ID (obligatorio):<br><input name="ID" required></label><br>
+  <label>Nombre:<br><input name="nombre" required></label><br>
+  <label>Correo:<br><input name="correo" required></label><br>
+  <label>Contraseña:<br><input name="contraseña" required></label><br>
+  <button type="submit">Registrar</button>
+</form>
+{% endblock %}

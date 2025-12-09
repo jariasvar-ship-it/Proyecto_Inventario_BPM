@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Usuarios{% endblock %}
+{% block content %}
+  <h2>Usuarios</h2>
+  <a href="{{ url_for('user.registro') }}">Registrar usuario</a>
+  <ul>
+  {% for u in usuarios %}
+    <li>{{ u['nombre'] }} - {{ u['correo'] }}</li>
+  {% else %}
+    <li>No hay usuarios</li>
+  {% endfor %}
+  </ul>
+{% endblock %}

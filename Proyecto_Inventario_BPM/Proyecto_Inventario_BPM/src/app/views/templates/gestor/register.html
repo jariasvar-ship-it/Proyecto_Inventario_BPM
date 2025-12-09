@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Registrar Movimiento{% endblock %}
+{% block content %}
+<h2>Registrar Movimiento</h2>
+<form method="post">
+  <label>Tipo:
+    <select name="tipo">
+      <option value="entrada">Entrada</option>
+      <option value="salida">Salida</option>
+    </select>
+  </label><br>
+  <label>Producto:
+    <select name="producto">
+      {% for p in productos %}
+        <option value="{{ p.id or p.ID }}">{{ p.nombre }}</option>
+      {% endfor %}
+    </select>
+  </label><br>
+  <label>Cantidad: <input type="number" name="cantidad" min="1" value="1"></label><br>
+  <button type="submit">Registrar</button>
+</form>
+{% endblock %}

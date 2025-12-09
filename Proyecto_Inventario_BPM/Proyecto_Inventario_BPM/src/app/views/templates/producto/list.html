@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Productos</h2>
+<a href="{{ url_for('product.add') }}">Agregar nuevo producto</a>
+<ul>
+{% for p in productos %}
+  <li>{{ p.nombre }} - stock: {{ p.cantidad }} - <a href="{{ url_for('product.detail', id=(p.id or p.ID)) }}">detalle</a></li>
+{% endfor %}
+</ul>
+{% endblock %}
+
+{% if session.get('user_id') %}
+<form method="post" action="{{ url_for('inventory.agregar') }}">
+  <label>Producto:
+    <select name="producto_id">
+      {% for p in productos %}
+        <option value="{{ p.id or p.ID }}">{{ p.nombre }} ({{ p.tipo }})</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>Cantidad: <input name="cantidad" type="number" value="1"></label>
+  <button type="submit">Agregar al inventario</button>
+</form>
+{% endif %}

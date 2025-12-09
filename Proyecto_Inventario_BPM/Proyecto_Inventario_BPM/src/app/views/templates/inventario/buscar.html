@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Buscar Producto{% endblock %}
+{% block content %}
+<h2>Buscar Producto en Inventario</h2>
+<form method="post">
+  <label>Nombre:</label><input name="nombre"><br>
+  <button type="submit">Buscar</button>
+</form>
+{% if resultado %}
+  <h3>Resultado</h3>
+  <p>{{ resultado.nombre }} - Cantidad: {{ resultado.cantidad }}</p>
+{% endif %}
+{% endblock %}

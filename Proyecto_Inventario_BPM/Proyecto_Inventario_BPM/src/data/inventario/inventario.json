@@ -1,0 +1,22 @@
+{
+  "capacidad": 50,
+  "items": [
+    {
+      "id": "3",
+      "producto_id": "3eda2c2d-7952-41d3-8ec4-9adf9eda62d4",
+      "owner": "clienteA",
+      "cantidad": 2,
+      "timestamp": "2025-12-01T15:52:47.930637"
+    },
+    {
+      "id": "4",
+      "producto_id": "f2bb164b-b148-4c6f-bc75-1b5324506d6d",
+      "owner": "clienteA",
+      "cantidad": 1,
+      "timestamp": "2025-12-01T15:53:03.976085"
+    }
+  ],
+  "capacidades": {
+    "clienteA": 20
+  }
+}

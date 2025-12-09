@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Retirar del inventario</h2>
+<form method="post">
+  <label>Producto:
+    <select name="producto_id">
+      {% for it,p in productos %}
+        <option value="{{ p.id or p.ID }}">{{ p.nombre }} (En tu inventario: {{ it.cantidad }})</option>
+      {% endfor %}
+    </select>
+  </label><br>
+  <label>Cantidad: <input type="number" name="cantidad" min="1" value="1"></label><br>
+  <button type="submit">Retirar</button>
+</form>
+{% endblock %}

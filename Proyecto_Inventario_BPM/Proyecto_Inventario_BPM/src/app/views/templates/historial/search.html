@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Buscar Operaciones{% endblock %}
+{% block content %}
+<h2>Buscar en Historial</h2>
+<form method="post">
+  <label>Criterio:</label>
+  <select name="criterio">
+    <option value="tipo">Tipo</option>
+    <option value="producto">Producto</option>
+    <option value="usuario">Usuario</option>
+  </select><br>
+  <label>Valor:</label><input name="valor"><br>
+  <button type="submit">Buscar</button>
+</form>
+{% if resultados %}
+  <h3>Resultados</h3>
+  <ul>
+  {% for op in resultados %}
+    <li>[{{ op.obtener_fecha_hora() }}] {{ op.obtener_tipo() }} - {{ op._Operacion__descripcion }}</li>
+  {% endfor %}
+  </ul>
+{% endif %}
+{% endblock %}

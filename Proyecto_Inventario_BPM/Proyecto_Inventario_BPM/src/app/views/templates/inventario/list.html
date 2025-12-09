@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Mi Inventario</h2>
+
+<p>Capacidad: {{ capacidad }}</p>
+<p>Espacio disponible: {{ espacio_disponible }}</p>
+
+<form method="post" action="{{ url_for('inventory.espacio') }}">
+  <label>Nueva capacidad (1-100):
+    <input type="number" name="capacidad" min="1" max="100" value="{{ capacidad }}">
+  </label>
+  <button type="submit">Actualizar capacidad</button>
+</form>
+
+<h3>Agregar producto desde catálogo</h3>
+<form method="post" action="{{ url_for('inventory.agregar') }}">
+  <label>Producto:
+    <select name="producto_id">
+      {% for p in catalogo %}
+        <option value="{{ p.id or p.ID }}">{{ p.nombre }} (Disponible: {{ p.cantidad }})</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>Cantidad: <input name="cantidad" type="number" value="1" min="1"></label>
+  <button type="submit">Agregar al inventario</button>
+</form>
+
+<table border="1" cellpadding="6" style="margin-top:20px; width:80%; background:white;">
+  <tr><th>Producto</th><th>Cantidad</th><th>Acciones</th></tr>
+  {% for p in productos %}
+    <tr>
+      <td>{{ p.nombre }}</td>
+      <td>{{ p.cantidad }}</td>
+      <td>
+        <form method="post" action="{{ url_for('inventory.retirar') }}">
+          <input type="hidden" name="producto_id" value="{{ p.id or p.ID }}">
+          <input type="number" name="cantidad" value="1" min="1">
+          <button type="submit">Retirar</button>
+        </form>
+      </td>
+    </tr>
+  {% else %}
+    <tr><td colspan="3">No hay productos en inventario</td></tr>
+  {% endfor %}
+</table>
+
+<a href="{{ url_for('product.index') }}">Ver catálogo</a>
+{% endblock %}

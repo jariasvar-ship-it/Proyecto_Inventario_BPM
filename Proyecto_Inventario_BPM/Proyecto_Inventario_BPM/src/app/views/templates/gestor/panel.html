@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Gestor - Panel{% endblock %}
+{% block content %}
+  <h2>Panel Gestor - Usuario {{ session.get('user_id') }}</h2>
+  <h3>Productos disponibles (global)</h3>
+  <ul>
+  {% for p in productos %}
+    <li>{{ p.nombre }} (stock global: {{ p.cantidad }})</li>
+  {% else %}
+    <li>No hay productos</li>
+  {% endfor %}
+  </ul>
+
+  <h3>Tu inventario</h3>
+  <ul>
+  {% for it in items %}
+    <li>
+      Producto ID: {{ it.producto_id or it.producto_id }} - Cantidad: {{ it.cantidad }}
+    </li>
+  {% else %}
+    <li>No hay items</li>
+  {% endfor %}
+  </ul>
+
+  <h3>Operaciones</h3>
+  <ul>
+  {% for op in historial %}
+    <li>{{ op.timestamp }} - Usuario: {{ op.usuario }} - {{ op.accion }} - Producto: {{ op.producto_id }} - Cantidad: {{ op.cantidad }}</li>
+  {% else %}
+    <li>No hay operaciones</li>
+  {% endfor %}
+  </ul>
+
+  <h3>Recibir (entrada)</h3>
+  <form action="{{ url_for('manager.recibir') }}" method="post">
+    <label>Producto:
+      <select name="producto">
+        {% for p in productos %}<option value="{{ p.id or p.ID }}">{{ p.nombre }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>Cantidad: <input type="number" name="cantidad" value="1" min="1"></label>
+    <button type="submit">Recibir (entrada)</button>
+  </form>
+
+  <h3>Despachar (salida)</h3>
+  <form action="{{ url_for('manager.despachar') }}" method="post">
+    <label>Producto:
+      <select name="producto">
+        {% for p in productos %}<option value="{{ p.id or p.ID }}">{{ p.nombre }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>Cantidad: <input type="number" name="cantidad" value="1" min="1"></label>
+    <button type="submit">Despachar (salida)</button>
+  </form>
+
+  <p><a href="{{ url_for('manager.register') }}">Registrar movimiento manual</a></p>
+{% endblock %}

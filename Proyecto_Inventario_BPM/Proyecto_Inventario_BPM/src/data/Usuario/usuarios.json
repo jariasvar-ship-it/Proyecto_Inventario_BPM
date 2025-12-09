@@ -1,0 +1,8 @@
+[
+    {
+        "ID": "clienteA",
+        "nombre": "Cliente A",
+        "correo": "a@example.com",
+        "contraseña": "passA"
+    }
+]

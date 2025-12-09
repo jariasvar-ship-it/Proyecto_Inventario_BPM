@@ -1,0 +1,19 @@
+
+{% extends "base.html" %}
+{% block title %}Historial{% endblock %}
+{% block content %}
+  <h2>Historial de Movimientos</h2>
+  <table>
+    <tr><th>Fecha</th><th>Acción</th><th>Producto</th><th>Cantidad</th></tr>
+    {% for op in operaciones %}
+      <tr>
+        <td>{{ op.timestamp }}</td>
+        <td>{{ op.accion }}</td>
+        <td>{{ op.producto_id }}</td>
+        <td>{{ op.cantidad }}</td>
+      </tr>
+    {% else %}
+      <tr><td colspan=4>No hay movimientos</td></tr>
+    {% endfor %}
+  </table>
+{% endblock %}

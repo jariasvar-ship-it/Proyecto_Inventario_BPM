@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Agregar Observador{% endblock %}
+{% block content %}
+<h2>Agregar Observador a {{ producto.nombre }}</h2>
+<form method="post">
+  <label>Tipo:</label>
+  <select name="tipo">
+    {% for t in tipos %}
+      <option value="{{ t }}">{{ t }}</option>
+    {% endfor %}
+  </select>
+  <button type="submit">Agregar</button>
+</form>
+{% endblock %}

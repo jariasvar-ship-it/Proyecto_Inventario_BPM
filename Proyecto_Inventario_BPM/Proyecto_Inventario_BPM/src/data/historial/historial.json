@@ -1,0 +1,25 @@
+{
+    "operaciones": [
+        {
+            "usuario": "clienteA",
+            "accion": "entrada",
+            "producto_id": "someprod",
+            "cantidad": 3,
+            "timestamp": "2025-12-01T15:52:57.192232"
+        },
+        {
+            "usuario": "clienteA",
+            "accion": "entrada",
+            "producto_id": "f2bb164b-b148-4c6f-bc75-1b5324506d6d",
+            "cantidad": 2,
+            "timestamp": "2025-12-01T15:53:03.975599"
+        },
+        {
+            "usuario": "clienteA",
+            "accion": "salida",
+            "producto_id": "f2bb164b-b148-4c6f-bc75-1b5324506d6d",
+            "cantidad": 1,
+            "timestamp": "2025-12-01T15:53:03.977049"
+        }
+    ]
+}

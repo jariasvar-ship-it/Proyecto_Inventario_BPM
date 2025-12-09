@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Inicio{% endblock %}
+
+{% block content %}
+    <div style="text-align: right; margin-bottom: 20px;">
+        {% if session.get('user_id') %}
+            <span>Bienvenido, {{ session.get('user_name') }}!</span>
+            <a href="{{ url_for('user.logout') }}">Cerrar Sesión</a>
+        {% else %}
+            <a href="{{ url_for('user.login') }}">Iniciar Sesión</a> |
+            <a href="{{ url_for('user.registro') }}">Registrarse</a>
+        {% endif %}
+    </div>
+
+    <h2>Gestión de Usuarios</h2>
+    <ul>
+        <li><a href="{{ url_for('user.registro') }}">Registrar nuevo usuario</a></li>
+        <li><a href="{{ url_for('user.index') }}">Ver lista de usuarios</a></li>
+    </ul>
+
+    <h2>Gestión de Productos</h2>
+    <ul>
+        <li><a href="{{ url_for('product.add') }}">Registrar nuevo producto</a></li>
+        <li><a href="{{ url_for('product.index') }}">Ver lista de productos</a></li>
+    </ul>
+
+    <h2>Inventario</h2>
+    <ul>
+        <li><a href="{{ url_for('inventory.index') }}">Ver inventario</a></li>
+        <li><a href="{{ url_for('inventory.receive') }}">Entrada de producto</a></li>
+        <li><a href="{{ url_for('inventory.dispatch') }}">Salida de producto</a></li>
+    </ul>
+
+    <h2>Historial</h2>
+    <ul>
+        <li><a href="{{ url_for('history.index') }}">Ver historial</a></li>
+        <li><a href="{{ url_for('history.add') }}">Agregar operación</a></li>
+    </ul>
+
+    <h2>Gestor</h2>
+    <ul>
+        <li><a href="{{ url_for('manager.index') }}">Panel gestor</a></li>
+        <li><a href="{{ url_for('manager.receive') }}">Recibir producto</a></li>
+        <li><a href="{{ url_for('manager.dispatch') }}">Despachar producto</a></li>
+    </ul>
+{% endblock %}

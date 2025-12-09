@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Gestión BPM</title>
+
+  <!-- TU CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+  <!-- BOOTSTRAP -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    /* Posición de los toasts */
+    #toast-container {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 20000;
+    }
+  </style>
+</head>
+
+<body class="bg-light">
+
+  <!-- TOASTS -->
+  <div id="toast-container"></div>
+
+  <!-- HEADER -->
+  <header class="bg-primary text-white py-3 mb-4">
+    <div class="container">
+
+      <h1 class="text-center">Gestión Inventarios - BPM</h1>
+
+      <nav class="nav justify-content-center mt-3">
+        <a class="nav-link text-white" href="{{ url_for('user.index') }}">Usuarios</a>
+        <a class="nav-link text-white" href="{{ url_for('product.index') }}">Productos</a>
+        <a class="nav-link text-white" href="{{ url_for('inventory.index') }}">Inventario</a>
+        <a class="nav-link text-white" href="{{ url_for('history.index') }}">Historial</a>
+        <a class="nav-link text-white" href="{{ url_for('manager.index') }}">Gestor</a>
+      </nav>
+
+    </div>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="container">
+
+    <!-- MENSAJES FLASH -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <script>
+          window.onload = () => {
+              {% for category, msg in messages %}
+                showToast("Mensaje", "{{ msg }}", "info");
+              {% endfor %}
+          };
+        </script>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+
+  </main>
+
+  <!-- BOOTSTRAP JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- TOAST JS -->
+  <script>
+    function showToast(title, message, type = "info") {
+        const container = document.getElementById("toast-container");
+
+        const toastId = "toast-" + Date.now();
+        const bg = (type === "success") ? "bg-success" :
+                   (type === "danger") ? "bg-danger" :
+                   (type === "warning") ? "bg-warning text-dark" :
+                   "bg-primary";
+
+        const toastHTML = `
+        <div id="${toastId}" class="toast align-items-center text-white ${bg} border-0"
+             role="alert" aria-live="assertive" aria-atomic="true">
+          <div class="d-flex">
+            <div class="toast-body">
+              <strong>${title}</strong><br>${message}
+            </div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto"
+              data-bs-dismiss="toast" aria-label="Close"></button>
+          </div>
+        </div>
+        `;
+
+        container.insertAdjacentHTML("beforeend", toastHTML);
+
+        const toastEl = document.getElementById(toastId);
+        const bsToast = new bootstrap.Toast(toastEl, { delay: 4000 });
+        bsToast.show();
+    }
+  </script>
+
+</body>
+</html>
